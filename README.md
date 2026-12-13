@@ -9,6 +9,7 @@ Clean Markdown out. Renders JS, rotates residential IPs, escalates to a real ste
 [![npm](https://img.shields.io/npm/v/hatfetch)](https://www.npmjs.com/package/hatfetch)
 [![license](https://img.shields.io/npm/l/hatfetch)](./LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-000)](https://modelcontextprotocol.io)
+[![HatFetch MCP server on Glama](https://glama.ai/mcp/servers/ProxyHatCom/HatFetch/badges/score.svg)](https://glama.ai/mcp/servers/ProxyHatCom/HatFetch)
 
 </div>
 
