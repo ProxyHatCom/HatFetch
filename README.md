@@ -61,7 +61,7 @@ Drop the `env` block for direct fetching without a proxy.
 
 ### Cursor
 
-[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=hatfetch&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImhhdGZldGNoIl19) (one click, no API key; add `PROXYHAT_API_KEY` under `env` in Cursor's MCP settings afterwards).
+[Add to Cursor](https://cursor.com/en/install-mcp?name=hatfetch&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImhhdGZldGNoIl19) (one click, no API key; add `PROXYHAT_API_KEY` under `env` in Cursor's MCP settings afterwards). The `config` parameter is the base64 of `{"command":"npx","args":["-y","hatfetch"]}`.
 
 Or edit `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) with the same `mcpServers` JSON as above.
 
@@ -73,7 +73,19 @@ claude mcp add --transport stdio hatfetch -- npx -y hatfetch
 claude mcp add --env PROXYHAT_API_KEY=your-proxyhat-api-key --transport stdio hatfetch -- npx -y hatfetch
 ```
 
-Add `--scope project` to share it through `.mcp.json`, or `--scope user` for every project.
+The command above stores the key in your private Claude Code config (default `local` scope; `--scope user` for every project). Do not add `--scope project` to the command with a key: it would write the key into `.mcp.json`, which is committed. To share the server with a team, commit a `.mcp.json` that reads the key from each person's environment instead:
+
+```json
+{
+  "mcpServers": {
+    "hatfetch": {
+      "command": "npx",
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "${PROXYHAT_API_KEY}" }
+    }
+  }
+}
+```
 
 ### Codex
 
