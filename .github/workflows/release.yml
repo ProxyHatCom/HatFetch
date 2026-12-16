@@ -31,8 +31,9 @@ jobs:
       # List the new version in the official MCP Registry (registry.modelcontextprotocol.io).
       # Auth is GitHub OIDC (id-token: write above) for the io.github.ProxyHatCom/* namespace.
       # server.json and package.json "mcpName" must carry the same version as the npm release.
+      # mcp-publisher is pinned to a fixed release (not latest); bump deliberately.
       - name: Publish to MCP Registry
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.33/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
