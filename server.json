@@ -1,0 +1,88 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ProxyHatCom/HatFetch",
+  "title": "HatFetch",
+  "description": "Read any website as clean Markdown, even behind anti-bot walls, via residential proxies.",
+  "repository": {
+    "url": "https://github.com/ProxyHatCom/HatFetch",
+    "source": "github",
+    "id": "1298830978"
+  },
+  "websiteUrl": "https://proxyhat.com",
+  "version": "0.5.2",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "hatfetch",
+      "version": "0.5.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PROXYHAT_API_KEY",
+          "description": "ProxyHat API key; routes requests through residential IPs (optional, direct fetch without it)",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_COUNTRY",
+          "description": "Optional country to target, e.g. us",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_USERNAME",
+          "description": "Gateway username of a ProxyHat sub-user (alternative to PROXYHAT_API_KEY, together with PROXYHAT_PASSWORD)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_PASSWORD",
+          "description": "Gateway password of the sub-user (pairs with PROXYHAT_USERNAME)",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_SUBUSER",
+          "description": "Pin a specific sub-user by name or UUID when using PROXYHAT_API_KEY (default: auto-select an active one with traffic left)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_REGION",
+          "description": "Optional region/state code, e.g. new_york (needs PROXYHAT_COUNTRY)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_CITY",
+          "description": "Optional city code, e.g. new_york_city (needs PROXYHAT_COUNTRY and PROXYHAT_REGION)",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_STICKY",
+          "description": "Keep one residential IP for a session, e.g. 30m or 12h; omit for rotating IPs",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXYHAT_FILTER",
+          "description": "AI IP-quality filter: medium (default), high, high-speed-fast, medium-speed-fast or none",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "PROXY_URL",
+          "description": "Any http(s)://user:pass@host:port proxy instead of a ProxyHat key",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "name": "hatfetch",
-  "version": "0.5.1",
+  "version": "0.5.2",
+  "mcpName": "io.github.ProxyHatCom/HatFetch",
   "description": "Give any LLM agent the power to read any website — even the ones that block bots. An MCP server that returns clean Markdown and handles blocks automatically via residential proxies.",
   "keywords": [
     "mcp",
