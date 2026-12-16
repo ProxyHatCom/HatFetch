@@ -3,7 +3,7 @@
 ## What it is
 `hatfetch` (npm) is a stdio MCP server with three tools: `scrape`, `crawl`, `screenshot`. It returns pages as clean Markdown and gets past IP/anti-bot blocks through ProxyHat residential proxies. The fetching engine (HTTP, browser escalation, block detection, proxy resolution) lives in the separate [`hatbreak`](https://github.com/ProxyHatCom/hatbreak) package; this repo is only the MCP wrapper (`src/index.ts`, `src/tools/`). Fix fetch behaviour in hatbreak, not here.
 
-For account management (balance, sub-users, locations, proxy URLs) the hosted ProxyHat MCP `https://api.proxyhat.com/mcp` (docs `https://docs.proxyhat.com/mcp`) is the right tool; HatFetch does not do that.
+For account management (balance, sub-users, locations, proxy URLs, one-call proxy tests, ISP proxies, plans and payments) the hosted ProxyHat MCP `https://api.proxyhat.com/mcp` (docs `https://docs.proxyhat.com/mcp`) is the right tool; HatFetch does not do that.
 
 ## Commands
 Run Node through docker, not on the host:

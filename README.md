@@ -169,7 +169,7 @@ Add to `~/.gemini/settings.json` (user) or `.gemini/settings.json` (project):
 
 ### Engine and account management
 
-HatFetch is the MCP front end of [hatbreak](https://github.com/ProxyHatCom/hatbreak), the engine that does the HTTP fetch, browser escalation and block handling. To manage your ProxyHat account from an agent (balance, locations, sub-users, ready proxy URLs) connect the hosted ProxyHat MCP server instead of, or alongside, HatFetch: `https://api.proxyhat.com/mcp` ([docs](https://docs.proxyhat.com/mcp)), for example `claude mcp add --transport http proxyhat https://api.proxyhat.com/mcp`.
+HatFetch is the MCP front end of [hatbreak](https://github.com/ProxyHatCom/hatbreak), the engine that does the HTTP fetch, browser escalation and block handling. To manage your ProxyHat account from an agent (balance, locations, sub-users, ready proxy URLs, one-call proxy tests, ISP proxies, plans and payments) connect the hosted ProxyHat MCP server instead of, or alongside, HatFetch: `https://api.proxyhat.com/mcp` ([docs](https://docs.proxyhat.com/mcp)), for example `claude mcp add --transport http proxyhat https://api.proxyhat.com/mcp`.
 
 That's it. Ask your agent to *"read https://example.com and summarize it"* and it will use the `scrape` tool.
 
