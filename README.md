@@ -39,25 +39,137 @@ No tool passes 100% of anti-bot in 2026 — anyone claiming otherwise is selling
 
 ## Quick start
 
-Add HatFetch to your MCP client — no install step, `npx` handles it:
+Add HatFetch to your MCP client — no install step, `npx` handles it. The server entry is the same everywhere (`npx -y hatfetch`); only the config file differs. The API key is optional: without it HatFetch fetches directly from your own IP. Add `PROXYHAT_API_KEY` (see [Getting blocked?](#getting-blocked-)) to route through residential IPs.
 
-```jsonc
-// Claude Desktop: claude_desktop_config.json  ·  Cursor: ~/.cursor/mcp.json
+### Claude Desktop
+
+Edit `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/`, Windows `%APPDATA%\Claude\`), then fully quit and restart Claude Desktop:
+
+```json
 {
   "mcpServers": {
     "hatfetch": {
       "command": "npx",
-      "args": ["-y", "hatfetch"]
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "your-proxyhat-api-key" }
     }
   }
 }
 ```
 
-For **Claude Code**:
+Drop the `env` block for direct fetching without a proxy.
+
+### Cursor
+
+[Add to Cursor](https://cursor.com/en/install-mcp?name=hatfetch&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImhhdGZldGNoIl19) (one click, no API key; add `PROXYHAT_API_KEY` under `env` in Cursor's MCP settings afterwards). The `config` parameter is the base64 of `{"command":"npx","args":["-y","hatfetch"]}`.
+
+Or edit `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project) with the same `mcpServers` JSON as above.
+
+### Claude Code
 
 ```bash
-claude mcp add hatfetch -- npx -y hatfetch
+claude mcp add --transport stdio hatfetch -- npx -y hatfetch
+# with a ProxyHat API key:
+claude mcp add --env PROXYHAT_API_KEY=your-proxyhat-api-key --transport stdio hatfetch -- npx -y hatfetch
 ```
+
+The command above stores the key in your private Claude Code config (default `local` scope; `--scope user` for every project). Do not add `--scope project` to the command with a key: it would write the key into `.mcp.json`, which is committed. To share the server with a team, commit a `.mcp.json` that reads the key from each person's environment instead:
+
+```json
+{
+  "mcpServers": {
+    "hatfetch": {
+      "command": "npx",
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "${PROXYHAT_API_KEY:-}" }
+    }
+  }
+}
+```
+
+### Codex
+
+```bash
+codex mcp add hatfetch -- npx -y hatfetch
+# with a ProxyHat API key:
+codex mcp add hatfetch --env PROXYHAT_API_KEY=your-proxyhat-api-key -- npx -y hatfetch
+```
+
+Or in `~/.codex/config.toml` (or `.codex/config.toml` in a trusted project):
+
+```toml
+[mcp_servers.hatfetch]
+command = "npx"
+args = ["-y", "hatfetch"]
+
+[mcp_servers.hatfetch.env]
+PROXYHAT_API_KEY = "your-proxyhat-api-key"
+```
+
+The first `npx` run downloads the package and can exceed Codex's default startup timeout; if the server fails to start, add `startup_timeout_sec = 60` under `[mcp_servers.hatfetch]`.
+
+### VS Code
+
+Create `.vscode/mcp.json` in the workspace. VS Code uses the key `servers` (not `mcpServers`) and can prompt for the key so it never lands in the file:
+
+```json
+{
+  "inputs": [
+    { "type": "promptString", "id": "proxyhat-key", "description": "ProxyHat API key", "password": true }
+  ],
+  "servers": {
+    "hatfetch": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "${input:proxyhat-key}" }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Add the same `mcpServers` JSON as for Claude Desktop to `~/.codeium/windsurf/mcp_config.json` (or via Cascade's MCP settings) and refresh the server list.
+
+### Cline
+
+Open the MCP Servers panel, **Configure**, **Configure MCP Servers**, which edits `cline_mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "hatfetch": {
+      "command": "npx",
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "your-proxyhat-api-key" },
+      "disabled": false
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+Add to `~/.gemini/settings.json` (user) or `.gemini/settings.json` (project):
+
+```json
+{
+  "mcpServers": {
+    "hatfetch": {
+      "command": "npx",
+      "args": ["-y", "hatfetch"],
+      "env": { "PROXYHAT_API_KEY": "$PROXYHAT_API_KEY" }
+    }
+  }
+}
+```
+
+`$PROXYHAT_API_KEY` is read from your shell environment. There is also `gemini mcp add -e PROXYHAT_API_KEY=your-key-here hatfetch -- npx -y hatfetch` (the `--` keeps `-y` from being parsed as a Gemini flag; the Gemini docs show `--` only in one example, so check with `gemini mcp list`).
+
+### Engine and account management
+
+HatFetch is the MCP front end of [hatbreak](https://github.com/ProxyHatCom/hatbreak), the engine that does the HTTP fetch, browser escalation and block handling. To manage your ProxyHat account from an agent (balance, locations, sub-users, ready proxy URLs) connect the hosted ProxyHat MCP server instead of, or alongside, HatFetch: `https://api.proxyhat.com/mcp` ([docs](https://docs.proxyhat.com/mcp)), for example `claude mcp add --transport http proxyhat https://api.proxyhat.com/mcp`.
 
 That's it. Ask your agent to *"read https://example.com and summarize it"* and it will use the `scrape` tool.
 
@@ -148,8 +260,8 @@ All configuration is via environment variables.
 | `PROXYHAT_USERNAME` | Alternative to the API key: a sub-user **proxy username** (gateway login). |
 | `PROXYHAT_PASSWORD` | Sub-user **proxy password** (used with `PROXYHAT_USERNAME`). |
 | `PROXYHAT_COUNTRY` | ISO country code to exit from, or `any` (default). |
-| `PROXYHAT_REGION` | Optional state/region to target (e.g. `california`). |
-| `PROXYHAT_CITY` | Optional city to target (e.g. `new_york`). |
+| `PROXYHAT_REGION` | Optional state/region code to target (e.g. `new_york`). |
+| `PROXYHAT_CITY` | Optional city code (e.g. `new_york_city`). Needs `PROXYHAT_COUNTRY` and `PROXYHAT_REGION`. |
 | `PROXYHAT_STICKY` | Keep one IP for a session, e.g. `30m` or `12h`. Omit for rotating IPs. |
 | `PROXYHAT_FILTER` | AI IP-quality filter: `medium` (default), `high`, `high-speed-fast`, `medium-speed-fast`, or `none`. |
 | `PROXY_URL` | Any generic `http(s)://user:pass@host:port` proxy (alternative to the above). |
