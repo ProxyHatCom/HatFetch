@@ -43,7 +43,7 @@ Add HatFetch to your MCP client — no install step, `npx` handles it. The serve
 
 ### Claude Desktop
 
-Edit `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/`, Windows `%APPDATA%\Claude\`, Linux `~/.config/Claude/`), then fully quit and restart Claude Desktop:
+Edit `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/`, Windows `%APPDATA%\Claude\`), then fully quit and restart Claude Desktop:
 
 ```json
 {
@@ -81,7 +81,7 @@ The command above stores the key in your private Claude Code config (default `lo
     "hatfetch": {
       "command": "npx",
       "args": ["-y", "hatfetch"],
-      "env": { "PROXYHAT_API_KEY": "${PROXYHAT_API_KEY}" }
+      "env": { "PROXYHAT_API_KEY": "${PROXYHAT_API_KEY:-}" }
     }
   }
 }
@@ -106,6 +106,8 @@ args = ["-y", "hatfetch"]
 PROXYHAT_API_KEY = "your-proxyhat-api-key"
 ```
 
+The first `npx` run downloads the package and can exceed Codex's default startup timeout; if the server fails to start, add `startup_timeout_sec = 60` under `[mcp_servers.hatfetch]`.
+
 ### VS Code
 
 Create `.vscode/mcp.json` in the workspace. VS Code uses the key `servers` (not `mcpServers`) and can prompt for the key so it never lands in the file:
@@ -125,8 +127,6 @@ Create `.vscode/mcp.json` in the workspace. VS Code uses the key `servers` (not 
   }
 }
 ```
-
-Note: VS Code's current docs describe `.vscode/mcp.json` as the format of its legacy local harness; if your VS Code version uses the newer Copilot harness, put the same `mcpServers` JSON as for Claude Desktop in a workspace `.mcp.json` instead.
 
 ### Windsurf
 
@@ -165,7 +165,7 @@ Add to `~/.gemini/settings.json` (user) or `.gemini/settings.json` (project):
 }
 ```
 
-`$PROXYHAT_API_KEY` is read from your shell environment. There is also `gemini mcp add -e PROXYHAT_API_KEY=... hatfetch npx -y hatfetch`.
+`$PROXYHAT_API_KEY` is read from your shell environment. There is also `gemini mcp add -e PROXYHAT_API_KEY=your-key-here hatfetch -- npx -y hatfetch` (the `--` keeps `-y` from being parsed as a Gemini flag; the Gemini docs show `--` only in one example, so check with `gemini mcp list`).
 
 ### Engine and account management
 
