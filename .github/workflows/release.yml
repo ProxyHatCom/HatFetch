@@ -28,6 +28,17 @@ jobs:
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # npm keeps a fresh version "processing" for a few minutes; the MCP Registry
+      # validates the package against npm and answers 404 until it is visible.
+      - name: Wait for the version on npm
+        run: |
+          v="$(node -p 'require("./package.json").version')"
+          for i in $(seq 1 60); do
+            npm view "hatfetch@$v" version >/dev/null 2>&1 && { echo "hatfetch@$v is on npm"; exit 0; }
+            sleep 10
+          done
+          echo "hatfetch@$v not visible on npm after 10 min" >&2
+          exit 1
       # List the new version in the official MCP Registry (registry.modelcontextprotocol.io).
       # Auth is GitHub OIDC (id-token: write above) for the io.github.ProxyHatCom/* namespace.
       # server.json and package.json "mcpName" must carry the same version as the npm release.
