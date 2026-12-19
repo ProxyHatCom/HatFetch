@@ -25,7 +25,7 @@ The difference from a plain `fetch`: HatFetch **escalates automatically**. It st
 |---|---|
 | Server-rendered sites (news, docs, blogs, forums, most catalogs) | ✅ Fast HTTP path |
 | JavaScript / SPA sites (React, Vue, client-rendered) | ✅ Auto-escalates to the browser and renders |
-| Geo-restricted content | ✅ Exit from any of 148+ countries |
+| Geo-restricted content | ✅ Exit from any of 150+ countries |
 | Sites that block datacenter IPs / rate-limit by IP | ✅ Rotating residential IPs |
 | Many Cloudflare / anti-bot sites | ✅ Browser + residential fingerprint passes a large share |
 | The hardest anti-bot (aggressive Cloudflare, DataDome, PerimeterX) | ⚠️ Sometimes blocked — HatFetch tells you honestly instead of returning a CAPTCHA page as "content" |
@@ -191,7 +191,7 @@ Out of the box HatFetch fetches directly from your machine's IP. That's fine for
 }
 ```
 
-That's the whole setup. Drop in your **API key** and HatFetch automatically looks up an active residential sub-user on your account, connects through the gateway, and rotates a fresh IP on every request — retrying automatically when a site pushes back. Get a key (free trial) at [**proxyhat.com**](https://proxyhat.com): 50M+ residential & mobile IPs across 148+ countries.
+That's the whole setup. Drop in your **API key** and HatFetch automatically looks up an active residential sub-user on your account, connects through the gateway, and rotates a fresh IP on every request — retrying automatically when a site pushes back. Get a key (free trial) at [**proxyhat.com**](https://proxyhat.com): 50M+ residential & mobile IPs across 150+ countries.
 
 <details>
 <summary>Other ways to connect</summary>
